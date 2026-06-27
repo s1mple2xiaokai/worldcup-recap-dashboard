@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026 世界杯半全场复盘看板</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">2026 FIFA World Cup</p>
+          <h1>世界杯半全场复盘看板</h1>
+          <p class="lede">完整覆盖 104 场比赛：已完赛用于半场到全场走势复盘，待赛和待定对阵也保留在全量列表中。</p>
+        </div>
+        <div class="source-panel" aria-live="polite">
+          <span class="source-label">数据状态</span>
+          <strong id="load-status">正在加载 2026 世界杯数据...</strong>
+          <button id="refresh-button" type="button">刷新数据</button>
+        </div>
+      </header>
+
+      <section id="summary" class="summary-grid" aria-label="总览统计"></section>
+
+      <section class="panel matrix-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Half-time / Full-time</p>
+            <h2>半全场走势矩阵</h2>
+          </div>
+          <p>只统计已有半场和全场比分的比赛，点击格子可过滤下方列表。</p>
+        </div>
+        <div id="matrix" class="matrix" aria-label="半全场矩阵"></div>
+      </section>
+
+      <section class="panel distributions-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Score Distribution</p>
+            <h2>比分与进球数出现次数</h2>
+          </div>
+          <p>只统计已完赛比赛。点击任一项可过滤下方完整比赛列表。</p>
+        </div>
+        <div id="score-distributions" class="distributions" aria-label="比分和进球数分布"></div>
+      </section>
+
+      <section class="panel filters-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Filters</p>
+            <h2>筛选全部比赛</h2>
+          </div>
+          <button id="reset-filters" type="button">重置为全部 104 场</button>
+        </div>
+        <div class="filters">
+          <label>
+            状态
+            <select id="status-filter">
+              <option value="all">全部</option>
+              <option value="completed">已完赛</option>
+              <option value="pending">待比分</option>
+            </select>
+          </label>
+          <label>
+            阶段
+            <select id="stage-filter">
+              <option value="all">全部阶段</option>
+              <option value="group">小组赛</option>
+              <option value="knockout">淘汰赛</option>
+            </select>
+          </label>
+          <label>
+            小组
+            <select id="group-filter">
+              <option value="all">全部小组</option>
+            </select>
+          </label>
+          <label class="search-label">
+            球队搜索
+            <input id="team-search" type="search" placeholder="输入中文或英文球队名" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">All Matches</p>
+            <h2>完整比赛列表</h2>
+          </div>
+          <p id="list-count">等待数据...</p>
+        </div>
+        <div id="active-filter" class="active-filter"></div>
+        <div id="matches" class="matches" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
